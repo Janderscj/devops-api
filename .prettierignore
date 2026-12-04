@@ -4,3 +4,7 @@ logs/
 drizzle/
 *.log
 package-lock.json
+.eslintrc.js
+.prettierrc
+eslint.config.js
+frontend/build

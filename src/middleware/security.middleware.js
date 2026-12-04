@@ -1,6 +1,3 @@
-/* eslint-disable comma-dangle */
-/* eslint-disable no-unused-vars */
-/* eslint-disable indent */
 import aj from '../config/arcjet.js';
 import { slidingWindow } from '@arcjet/node';
 import logger from '../config/logger.js';
@@ -58,7 +55,7 @@ const securityMiddleware = async (req, res, next) => {
       return res.status(403).json({ error: 'Forbidden', message: 'Requests blocked by Shield.' });
     }
     if (decision.isDenied() && decision.reason.isRateLimit()) {
-      logger.warn('Rate limit exceeded.', {
+      logger.warn(message, {
         ip: req.ip,
         userAgent: req.headers['user-agent'],
         path: req.path,
