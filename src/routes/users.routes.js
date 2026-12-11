@@ -3,7 +3,7 @@ import {
   fetchAllUsers,
   fetchUserById,
   updateUser,
-  deleteUser,
+  deleteUserController,
 } from '#controllers/users.controller.js';
 
 const router = express.Router();
@@ -11,6 +11,6 @@ const router = express.Router();
 router.get('/', fetchAllUsers);
 router.get('/:id', fetchUserById);
 router.put('/:id', updateUser);
-router.delete('/:id', deleteUser);
+router.delete('/:id', deleteUserController);
 
 export default router;
