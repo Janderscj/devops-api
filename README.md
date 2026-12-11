@@ -67,7 +67,16 @@ This starts a Neon Local proxy and the app with hot reload, applies the Drizzle 
 
 Stop everything with `docker compose down`.
 
-The production image is built and published to GHCR by CI (see below).
+### Run in production
+
+CI builds the production image and publishes it to GHCR (see below). On the server, `docker-compose.prod.yml` pulls that image instead of building it:
+
+```
+docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d
+```
+
+It needs a `.env` next to it with new secrets, not the local ones: `DATABASE_URL` (your Neon production branch), `JWT_SECRET` and `ARCJET_KEY`. Compose refuses to start if any of them is missing.
 
 ## Scripts
 

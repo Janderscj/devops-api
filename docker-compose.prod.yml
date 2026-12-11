@@ -1,0 +1,28 @@
+# Production stack for the server. It pulls the image CI publishes to GHCR instead of building it.
+# Run from the repo root on the server:  docker compose -f docker-compose.prod.yml up -d
+# Needs a .env next to this file with NEW secrets (not the local ones).
+name: devops-api-prod
+
+services:
+  # Express API. The database is Neon in the cloud, so there is no database container here.
+  api:
+    image: ghcr.io/janderscj/devops-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - '${PORT:-3000}:3000'
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      ARCJET_ENV: production
+      PORT: 3000
+      # Fail at startup instead of running with a missing secret.
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      ARCJET_KEY: ${ARCJET_KEY:?Set ARCJET_KEY in .env}
+    # Healthcheck (GET /health) is built into the image's Dockerfile.
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'

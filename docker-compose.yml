@@ -1,3 +1,6 @@
+# Development stack: Neon Local proxy + app with hot reload. Start with: npm run dev:docker
+name: devops-api-dev
+
 services:
   # Neon local proxy for dev
   neon-local:
