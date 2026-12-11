@@ -33,7 +33,9 @@ export const fetchUserById = handleAsyncErrors(async (req, res) => {
 // Update user by ID
 export const updateUser = handleAsyncErrors(async (req, res) => {
   const { id } = req.params;
-  const data = req.body;
+  const { name, email, role } = req.body;
+  // Only admins can change roles; a user editing their own record can't promote themselves
+  const data = req.user.role === 'admin' ? { name, email, role } : { name, email };
   const updatedUser = await updateUserById(id, data);
   res.status(200).json({
     message: 'Updated user by ID',

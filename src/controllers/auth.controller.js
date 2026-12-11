@@ -18,10 +18,11 @@ export const signup = async (req, res, next) => {
     }
 
     // Extract validated data from the request body
-    const { name, email, password, role } = validationResult.data;
+    const { name, email, password } = validationResult.data;
 
-    // Create a new user in the database
-    const user = await createUser({ name, email, password, role });
+    // Create a new user in the database. New accounts are always role 'user';
+    // admins are promoted by another admin, never at sign-up.
+    const user = await createUser({ name, email, password });
 
     // Generate a JWT token for the newly created user
     const token = jwttoken.sign({ id: user.id, email: user.email, role: user.role });
@@ -30,7 +31,7 @@ export const signup = async (req, res, next) => {
     cookies.set(res, 'token', token);
 
     // Respond with the newly created user and the JWT token
-    logger.info(`User registered successfully: ${(name, email, role)}`);
+    logger.info(`User registered successfully: ${email}`);
     res.status(201).json({
       message: 'User registered successfully',
       token,
