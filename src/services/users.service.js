@@ -5,22 +5,17 @@ import { eq } from 'drizzle-orm';
 
 export const getAllUsers = async () => {
   // Logic to get all users
-  try {
-    return await db
-      .select({
-        id: users.id,
-        name: users.name,
-        email: users.email,
-        role: users.role,
-        createdAt: users.created_at,
-        updatedAt: users.updated_at,
-      })
-      .from(users);
-  } catch (e) {
-    logger.error(e);
-    console.error(e);
-    throw new Error('Failed to get all users', e);
-  }
+
+  return await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      role: users.role,
+      createdAt: users.created_at,
+      updatedAt: users.updated_at,
+    })
+    .from(users);
 };
 
 export const getUserById = async (id) => {

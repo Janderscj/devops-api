@@ -9,20 +9,19 @@ const aj = arcjet({
     shield({ mode: 'LIVE' }),
     // Create a bot detection rule
     detectBot({
-      mode: 'DRY_RUN', // Blocks requests. Use "DRY_RUN" to log only
+      mode: 'LIVE', // Blocks requests. Use "DRY_RUN" to log only
       // Block all bots except the following
       allow: [
         'CATEGORY:SEARCH_ENGINE', // Google, Bing, etc
         'CATEGORY:PREVIEW', // Link previews such as Slack, Discord
+        'CATEGORY:TOOL', // Allow tools
       ],
     }),
-    // Create a token bucket rate limit. Other algorithms are supported.
+    // Sliding Window
     slidingWindow({
-      mode: 'DRY_RUN',
-      max: 10000, // Maximum 100 requests per interval
-      refillRate: 500, // Refill 5 tokens per interval
-      interval: 5, // Refill every 5 seconds
-      capacity: 10000, // Bucket capacity of 10 tokens
+      mode: 'LIVE',
+      max: 100, // Maximum 100 requests per interval
+      interval: 60, // Per 60 second window
     }),
   ],
 });

@@ -47,28 +47,36 @@ Create `.env.development`:
 NODE_ENV=development
 PORT=3000
 LOG_LEVEL=debug
-DATABASE_URL=<connection string>
+DATABASE_URL=postgres://neon:npg@neon-local:5432/neondb?sslmode=require
+DATABASE_NAME=neondb
 NEON_API_KEY=<your key>
 NEON_PROJECT_ID=<your project id>
 PARENT_BRANCH_ID=<your branch id>
+DELETE_BRANCH=true
 JWT_SECRET=<a strong secret>
 ARCJET_KEY=<your key>
 ```
 
-### Run with Docker (development)
+### Run with Docker
 
 ```
-docker compose -f compose.dev.yml up --build
+npm run dev:docker
 ```
 
-This starts a Neon Local proxy and the app with hot reload. Inside Docker, the database host is `neon-local`, not `localhost`.
+This starts a Neon Local proxy and the app with hot reload, applies the Drizzle migrations inside the app container, then follows the app logs. Neon Local creates a temporary branch of your Neon database and deletes it when the containers stop (`DELETE_BRANCH=true`). Inside Docker, the database host is `neon-local`, not `localhost`.
 
-### Run locally
+Stop everything with `docker compose down`.
+
+### Run in production
+
+CI builds the production image and publishes it to GHCR (see below). On the server, `docker-compose.prod.yml` pulls that image instead of building it:
 
 ```
-npm ci
-npm run dev
+docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d
 ```
+
+It needs a `.env` next to it with new secrets, not the local ones: `DATABASE_URL` (your Neon production branch), `JWT_SECRET` and `ARCJET_KEY`. Compose refuses to start if any of them is missing.
 
 ## Scripts
 

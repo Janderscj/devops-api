@@ -1,17 +1,18 @@
-version: '3.8'
+# Development stack: Neon Local proxy + app with hot reload. Start with: npm run dev:docker
+name: devops-api-dev
 
 services:
   # Neon local proxy for dev
   neon-local:
     image: neondatabase/neon_local:latest
-    container_name: Devops-Neon-Local
+    container_name: devops-neon-local
     ports:
       - '5432:5432'
     env_file:
       - ./.env.development
     volumes:
       - ./.neon_local/:/tmp/.neon_local
-      - ./.git/HEAD:/tmp/.git/HEAD:ro, consistent
+      - ./.git/HEAD:/tmp/.git/HEAD:ro
     healthcheck:
       test: ['CMD', 'pg_isready', '-h', 'localhost', '-p', '5432', '-U', 'neon']
       interval: 5s
@@ -27,7 +28,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: development
-    container_name: JSM-Devops
+    container_name: devops-api-dev
     ports:
       - '${PORT:-3000}:3000'
     env_file:
